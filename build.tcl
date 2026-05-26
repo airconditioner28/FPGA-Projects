@@ -5,7 +5,7 @@
 # 1. Set Project Variables (CHANGE THESE TO MATCH YOUR PROJECT)
 # ---------------------------------------------------------
 set project_name "led_counter_project"
-set part_number  "xc7z020-1clg400c"      ; # Find this in Vivado when creating a GUI project
+set part_number  "xc7z020clg400-1"      ; # Find this in Vivado when creating a GUI project
 set top_module   "led_counter"     ; # The name of your top-level Verilog/VHDL module
 
 # 2. Define Directory Paths (Leave these alone if using standard structure)
