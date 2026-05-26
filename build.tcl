@@ -2,6 +2,9 @@
 # Vivado Project Build Script
 # =========================================================
 
+# 1. Dynamically find the script's directory
+set script_dir [file dirname [file normalize [info script]]]
+
 # 1. Set Project Variables (CHANGE THESE TO MATCH YOUR PROJECT)
 # ---------------------------------------------------------
 set project_name "led_counter_project"
@@ -22,20 +25,21 @@ set bd_dir    "./bd"
 puts "Creating project ${project_name}..."
 create_project -force $project_name $build_dir -part $part_number
 
-# 4. Add Source Files (.v, .sv, .vhd)
-# ---------------------------------------------------------
-if {[file isdirectory $src_dir]} {
-    puts "Adding source files from ${src_dir}..."
-    add_files $src_dir
+# 4. Add Source Files (looks inside ./src/ for all HDL)
+set hdl_files [glob -nocomplain -dir "$script_dir/src/hdl" *.v *.sv *.vhd]
+if {[llength $hdl_files] > 0} {
+    add_files $hdl_files
 } else {
-    puts "WARNING: Source directory ${src_dir} not found."
+    send_msg_id "SCRIPT-001" "ERROR" "No HDL source files found in $script_dir/src"
+    exit 1
 }
 
-# 5. Add Constraint Files (.xdc)
-# ---------------------------------------------------------
-if {[file isdirectory $xdc_dir]} {
-    puts "Adding constraints from ${xdc_dir}..."
-    add_files -fileset constrs_1 $xdc_dir
+# 5. Add Constraints (looks inside ./src/ for all XDC files)
+set xdc_files [glob -nocomplain -dir "$script_dir/src/xdc" *.xdc]
+if {[llength $xdc_files] > 0} {
+    add_files -fileset constrs_1 $xdc_files
+} else {
+    send_msg_id "SCRIPT-002" "WARNING" "No XDC constraint files found in $script_dir/src"
 }
 
 # 6. Add IP Cores (.xci) - Uncomment if you have IPs
