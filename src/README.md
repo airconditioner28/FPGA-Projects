@@ -1,1 +1,1 @@
-Source files, including HDL files (.v) and constraint files (.xdc)
+Design source files, including HDL modules
