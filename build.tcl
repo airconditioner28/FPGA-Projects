@@ -17,7 +17,7 @@ set build_dir "./build"
 set src_dir   "./src"
 set xdc_dir   "./xdc"
 set ip_dir    "./ip"
-set bd_dir    "./bd"
+set bd_dir    "./block-designs"
 
 # 3. Create the Project
 # ---------------------------------------------------------
@@ -44,26 +44,26 @@ if {[llength $xdc_files] > 0} {
 
 # 6. Add IP Cores (.xci) - Uncomment if you have IPs
 # ---------------------------------------------------------
-# if {[file isdirectory $ip_dir]} {
-#     puts "Adding IP cores from ${ip_dir}..."
-#     # We use glob to find all .xci files inside the ip directory
-#     set ip_files [glob -nocomplain ${ip_dir}/*/*.xci ${ip_dir}/*.xci]
-#     if {[llength $ip_files] > 0} {
-#         read_ip $ip_files
-#         # Optional: Upgrade IPs if they were made in an older Vivado version
-#         # upgrade_ip [get_ips]
-#     }
-# }
+ if {[file isdirectory $ip_dir]} {
+     puts "Adding IP cores from ${ip_dir}..."
+     # We use glob to find all .xci files inside the ip directory
+     set ip_files [glob -nocomplain ${ip_dir}/*/*.xci ${ip_dir}/*.xci]
+     if {[llength $ip_files] > 0} {
+         read_ip $ip_files
+         # Optional: Upgrade IPs if they were made in an older Vivado version
+         # upgrade_ip [get_ips]
+     }
+ }
 
 # 7. Add Block Designs (.bd) - Uncomment if you have block designs
 # ---------------------------------------------------------
-# if {[file isdirectory $bd_dir]} {
-#     puts "Adding Block Designs from ${bd_dir}..."
-#     set bd_files [glob -nocomplain ${bd_dir}/*/*.bd ${bd_dir}/*.bd]
-#     if {[llength $bd_files] > 0} {
-#         read_bd $bd_files
-#     }
-# }
+ if {[file isdirectory $block-designs_dir]} {
+     puts "Adding Block Designs from ${bd_dir}..."
+     set bd_files [glob -nocomplain ${bd_dir}/*/*.bd ${bd_dir}/*.bd]
+     if {[llength $bd_files] > 0} {
+         read_bd $bd_files
+     }
+ }
 
 # 8. Set Top Module and Update Compile Order
 # ---------------------------------------------------------
