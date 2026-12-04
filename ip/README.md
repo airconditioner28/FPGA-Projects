@@ -1,1 +1,0 @@
-.xci files (IP cores)

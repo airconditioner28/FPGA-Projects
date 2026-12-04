@@ -1,1 +1,1 @@
-tcl scripts for cloning, pushing, and pulling
+Contains shared Vivado project scripts.
